@@ -6,12 +6,12 @@ import { NcmService } from '../../../services/ncm-service';
 
 
 @Component({
-  selector: 'app-categoria-form',
+  selector: 'app-ncm-form',
   imports: [CommonModule,
     ReactiveFormsModule,
     FormsModule],
   templateUrl: './ncm-form.html',
-  styleUrl: './ncm-form.css',
+  styleUrls: ['./ncm-form.css'],
 })
 export class NcmForm implements OnInit {
 
@@ -26,11 +26,13 @@ export class NcmForm implements OnInit {
     private route: ActivatedRoute,
     private router: Router) { }
 
+  // Inicializa o formulário de NCM e determina se está em modo edição
   ngOnInit(): void {
     this.inicializarFormulario();
     this.verificarEdicao();
   }
 
+  // Monta os campos do formulário de NCM com validações obrigatórias
   private inicializarFormulario(): void {
     this.ncmForm = new FormGroup({
       id: new FormControl(''),
@@ -38,6 +40,7 @@ export class NcmForm implements OnInit {
       descricao: new FormControl('', [Validators.required])
     });
   }
+  // Verifica se o formulário deve ser carregado em edição
   private verificarEdicao(): void {
     this.route.params.subscribe(params => {
       const id = params['id'];
@@ -53,6 +56,7 @@ export class NcmForm implements OnInit {
       }
     });
   }
+  // Busca um NCM pelo ID para preencher o formulário quando editando
   private carregarNcm(id: string): void {
     this.isLoading.set(true);
     this.ncmService.getNcm(id).subscribe({
@@ -72,6 +76,7 @@ export class NcmForm implements OnInit {
     });
   }
 
+  // Envia os dados do NCM ao backend para criar ou atualizar
   submit(): void {
     this.formSubmitted.set(true);
     if (!this.ncmForm.valid) {
@@ -120,6 +125,7 @@ export class NcmForm implements OnInit {
     });
   }
 
+  // Retorna erros de validação dos campos atuais do formulário
   private getFormValidationErrors(): any {
     const result: any = {};
     Object.keys(this.ncmForm.controls).forEach(key => {

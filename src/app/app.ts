@@ -37,7 +37,7 @@ import { Footer } from './components/footer/footer';
     Footer                        // Importa componente Footer
   ],
   templateUrl: './app.html',     // Arquivo HTML com a estrutura visual
-  styleUrl: './app.css'          // Arquivo CSS com estilos
+  styleUrls: ['./app.css']          // Arquivo CSS com estilos
 })
 export class App {
   /**

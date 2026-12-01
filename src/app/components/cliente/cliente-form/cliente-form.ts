@@ -13,7 +13,7 @@ import { ClienteService } from '../../../services/cliente-service';
     FormsModule                         // Forms módulos
   ],
   templateUrl: './cliente-form.html',   // Arquivo HTML
-  styleUrl: './cliente-form.css'        // Arquivo CSS
+  styleUrls: ['./cliente-form.css']        // Arquivo CSS
 })
 export class ClienteForm implements OnInit {
 
@@ -32,34 +32,42 @@ export class ClienteForm implements OnInit {
   clienteForm!: FormGroup;
   mensagemErroGlobal = signal<string | null>(null);
 
+  mostrarEntrega = signal(false);
+  mostrarCobranca = signal(false);
+
   constructor(
     private clienteService: ClienteService,
     private route: ActivatedRoute,
     private router: Router
   ) { }
 
-
+  // Inicializa o formulário de cliente e verifica se está em modo edição
   ngOnInit(): void {
     this.inicializarFormulario();
     this.verificarEdicao();
   }
 
 
+  // Cria o FormGroup do cliente com todas as validações necessárias
   private inicializarFormulario(): void {
     this.clienteForm = new FormGroup({
-
       id: new FormControl(''),
       razaoSocial: new FormControl('', [Validators.required]),
-      nomeFantasia: new FormControl('', [Validators.required]),
+      nomeFantasia: new FormControl(''),
       cnpj: new FormControl('', [Validators.required, Validators.minLength(14), Validators.maxLength(14)]),
       ie: new FormControl('', [Validators.required, Validators.minLength(2), Validators.maxLength(20)]),
-      endereco: new FormControl('', [Validators.required]),
       abertura: new FormControl('', [Validators.required, this.dataValida]),
       email: new FormControl('', [Validators.required, Validators.email]),
       telefone: new FormControl('', [Validators.required, Validators.minLength(10), Validators.maxLength(11)]),
+
+      // Novo FormGroup aninhado para o Endereço
+      enderecoRegistro: this.criarGrupoEndereco(),
+      enderecoEntrega: this.criarGrupoEndereco(),
+      enderecoCobranca: this.criarGrupoEndereco()
     });
   }
 
+  // Detecta se a rota possui ID para alternar entre criar e editar
   private verificarEdicao(): void {
     this.route.params.subscribe(params => {
       const id = params['id'];
@@ -77,6 +85,7 @@ export class ClienteForm implements OnInit {
   }
 
 
+  // Busca o cliente selecionado e popula o formulário para edição
   private carregarCliente(id: string): void {
     this.isLoading.set(true);
     this.clienteService.getCliente(id).subscribe({
@@ -103,6 +112,7 @@ export class ClienteForm implements OnInit {
   }
 
 
+  // Envia o formulário de cliente para criar ou atualizar o registro
   submit(): void {
 
     this.formSubmitted.set(true);
@@ -178,11 +188,13 @@ export class ClienteForm implements OnInit {
     });
   }
 
+  // Valida se o CNPJ contém exatamente 14 dígitos numéricos
   private cnpjValido(cnpj: string): boolean {
     const apenasDigitos = cnpj.replace(/\D/g, '');
     return apenasDigitos.length === 14;
   }
 
+  // Busca dados do CNPJ no serviço e preenche campos do formulário
   buscarCnpj(): void {
     const cnpjRaw = this.clienteForm.get('cnpj')?.value || '';
     const cnpj = cnpjRaw.replace(/\D/g, '');
@@ -206,15 +218,6 @@ export class ClienteForm implements OnInit {
           return;
         }
 
-        const endereco = [
-          dados.logradouro || '',
-          dados.numero || '',
-          dados.complemento || '',
-          dados.bairro || '',
-          dados.municipio || '',
-          dados.uf || ''
-        ].filter((p: string) => !!p).join(', ');
-
         const dataFormatada = dados.abertura ?
           new Date(dados.abertura.split('/').reverse().join('-')).toISOString().split('T')[0] :
           this.clienteForm.get('abertura')?.value;
@@ -222,10 +225,21 @@ export class ClienteForm implements OnInit {
         console.log('Data da API:', dados.abertura, 'Data formatada:', dataFormatada);
 
         this.clienteForm.patchValue({
-          razaoSocial: dados.nome || this.clienteForm.get('razaoSocial')?.value,
-          nomeFantasia: dados.fantasia || this.clienteForm.get('nomeFantasia')?.value,
-          endereco: endereco || this.clienteForm.get('endereco')?.value,
-          abertura: dataFormatada || this.clienteForm.get('abertura')?.value
+          abertura: dataFormatada,
+          razaoSocial: dados.nome,
+          nomeFantasia: dados.fantasia,
+          enderecoRegistro: {
+            logradouro: dados.logradouro,
+            numero: dados.numero,
+            complemento: dados.complemento,
+            cep: dados.cep?.replace(/\D/g, ''),
+            bairro: dados.bairro,
+            cidade: dados.municipio,
+            estado: dados.uf
+          }
+
+
+
         });
 
         this.clienteForm.get('cnpj')?.setErrors(null);
@@ -233,12 +247,13 @@ export class ClienteForm implements OnInit {
       },
       error: (err) => {
         this.isLoading.set(false);
-        console.error('Erro ao buscar CNPJ:', err);
+        console.error(err);
         alert('Erro ao buscar informações do CNPJ. Verifique sua conexão e tente novamente.');
       }
     });
   }
 
+  // Restringe a digitação para apenas dígitos em campos numéricos
   apenasNumeros(event: InputEvent): void {
     const data = event.data; // Pega o caractere que está tentando entrar
 
@@ -247,6 +262,7 @@ export class ClienteForm implements OnInit {
       event.preventDefault();
     }
   }
+  // Normaliza a colagem para manter apenas números no campo correto
   tratarPaste(event: ClipboardEvent, campo: string): void {
     event.preventDefault();
 
@@ -299,6 +315,7 @@ export class ClienteForm implements OnInit {
     return this.clienteForm.get('telefone');
   }
 
+  // Obtém erros de validação do formulário para exibição ou debug
   private getFormValidationErrors(): any {
     const result: any = {};
     Object.keys(this.clienteForm.controls).forEach(key => {
@@ -310,6 +327,7 @@ export class ClienteForm implements OnInit {
     return result;
   }
 
+  // Valida se o valor informado é uma data válida
   private dataValida(control: any): { [key: string]: any } | null {
     const value = control.value;
     if (!value || value.trim() === '') {
@@ -323,6 +341,34 @@ export class ClienteForm implements OnInit {
     return null;
   }
 
+  get enderecoRegistroGroup() {
+    return this.clienteForm.get('enderecoRegistro') as FormGroup;
+  }
+  get enderecoEntregaGroup() {
+    return this.clienteForm.get('enderecoEntrega') as FormGroup;
+  }
+  get enderecoCobrancaGroup() {
+    return this.clienteForm.get('enderecoCobranca') as FormGroup;
+  }
+  // Funções para alternar visibilidade
+  toggleEntrega() {
+    this.mostrarEntrega.update(v => !v);
+  }
 
+  toggleCobranca() {
+    this.mostrarCobranca.update(v => !v);
+  }
 
+  private criarGrupoEndereco(): FormGroup {
+    return new FormGroup({
+      id: new FormControl(null),
+      logradouro: new FormControl(''),
+      numero: new FormControl(''),
+      complemento: new FormControl(''),
+      cep: new FormControl('' ),
+      bairro: new FormControl(''),
+      cidade: new FormControl(''),
+      estado: new FormControl('')
+    });
+  }
 }

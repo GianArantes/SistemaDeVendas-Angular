@@ -23,9 +23,9 @@ export function passwordMatchValidator(control: AbstractControl): ValidationErro
   standalone: true,
   imports: [CommonModule, ReactiveFormsModule, FormsModule],
   templateUrl: './usuario-form.html',
-  styleUrl: './usuario-form.css',
+  styleUrls: ['./usuario-form.css'],
 })
-export class UsuarioForm {
+export class UsuarioForm implements OnInit {
 
   btnText = signal('Cadastrar');
   formSubmitted = signal(false);
@@ -49,11 +49,14 @@ export class UsuarioForm {
     private router: Router,
     private route: ActivatedRoute
   ) { }
+
+  // Inicia o formulário e ajusta o modo de edição quando o componente carrega
   ngOnInit(): void {
     this.inicializarFormulario();
     this.verificarEdicao();
   }
 
+  // Prepara os controles do formulário e as validações iniciais
   private inicializarFormulario(): void {
     this.usuarioForm = new FormGroup({
       id: new FormControl(''),
@@ -72,6 +75,7 @@ export class UsuarioForm {
     });
   }
 
+  // Verifica se há um ID na rota para entrar no modo edição
     private verificarEdicao(): void {
     this.route.params.subscribe(params => {
       const id = params['id'];
@@ -97,6 +101,7 @@ export class UsuarioForm {
     }
   }
 
+  // Impede colagem de caracteres não numéricos em campos numéricos
   tratarPaste(event: ClipboardEvent, campo: string): void {
     event.preventDefault();
 
@@ -113,6 +118,7 @@ export class UsuarioForm {
 
   private carregarUsuario(id: string): void {
     this.isLoading.set(true);
+    // Busca os dados de um usuário existente e preenche o formulário
     this.usuarioService.getUsuario(id).subscribe({
       next: (usuario) => {
 
@@ -133,6 +139,7 @@ export class UsuarioForm {
       }
     });
   }
+  // Envia o formulário ao backend e trata criação ou atualização
   submit(): void {
     console.log('Payload para o Java:', this.usuarioForm.value);
     this.formSubmitted.set(true);
@@ -178,14 +185,17 @@ export class UsuarioForm {
   }
 
 
+  // Getter para acessar o controle nomeCompleto no template
   get nomeCompleto() {
     return this.usuarioForm.get('nomeCompleto');
   }
 
+  // Getter para acessar o controle apelido no template
   get apelido() {
     return this.usuarioForm.get('apelido');
   }
 
+  // Getter para acessar o controle email no template
   get email() {
     return this.usuarioForm.get('email');
   }

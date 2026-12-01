@@ -11,7 +11,7 @@ import { CategoriaService } from '../../../services/categoria-service';
     ReactiveFormsModule,
     FormsModule],
   templateUrl: './categoria-form.html',
-  styleUrl: './categoria-form.css',
+  styleUrls: ['./categoria-form.css'],
 })
 export class CategoriaForm implements OnInit {
 
@@ -26,16 +26,20 @@ export class CategoriaForm implements OnInit {
     private route: ActivatedRoute,
     private router: Router) { }
 
+  // Inicializa o formulário e detecta o modo edição ao carregar o componente
   ngOnInit(): void {
     this.inicializarFormulario();
+    this.verificarEdicao();
   }
 
+  // Cria os controles do formulário de categoria com validação obrigatória
   private inicializarFormulario(): void {
     this.categoriaForm = new FormGroup({
       id: new FormControl(''),
       nome: new FormControl('', [Validators.required])
     });
   }
+  // Ajusta o modo do formulário para edição quando a rota contém ID
   private verificarEdicao(): void {
     this.route.params.subscribe(params => {
       const id = params['id'];
@@ -51,6 +55,7 @@ export class CategoriaForm implements OnInit {
       }
     });
   }
+  // Busca uma categoria existente para edição e preenche o formulário
   private carregarCategoria(id: string): void {
     this.isLoading.set(true);
     this.categoriaService.getCategoria(id).subscribe({
@@ -70,6 +75,7 @@ export class CategoriaForm implements OnInit {
     });
   }
 
+  // Envia os dados da categoria ao backend para criar ou atualizar
   submit(): void {
     this.formSubmitted.set(true);
     if (!this.categoriaForm.valid) {
@@ -78,9 +84,6 @@ export class CategoriaForm implements OnInit {
       console.log('Erros de validação:', this.getFormValidationErrors());
       return;
     }
-
-    const aberturaValue = this.categoriaForm.get('abertura')?.value;
-    console.log('Valor bruto do campo abertura:', aberturaValue, 'Tipo:', typeof aberturaValue);
 
     const dadosParaEnviar = this.categoriaForm.value;
 
@@ -121,6 +124,7 @@ export class CategoriaForm implements OnInit {
     });
   }
 
+  // Recupera erros de validação atuais do formulário para exibir ou debugar
   private getFormValidationErrors(): any {
     const result: any = {};
     Object.keys(this.categoriaForm.controls).forEach(key => {

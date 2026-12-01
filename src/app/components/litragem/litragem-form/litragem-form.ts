@@ -6,12 +6,12 @@ import { ProdutoLitragemService } from '../../../services/produto-litragem-servi
 
 
 @Component({
-  selector: 'app-categoria-form',
+  selector: 'app-litragem-form',
   imports: [CommonModule,
     ReactiveFormsModule,
     FormsModule],
   templateUrl: './litragem-form.html',
-  styleUrl: './litragem-form.css',
+  styleUrls: ['./litragem-form.css'],
 })
 export class LitragemForm implements OnInit {
 
@@ -26,17 +26,20 @@ export class LitragemForm implements OnInit {
     private route: ActivatedRoute,
     private router: Router) { }
 
+  // Inicializa o formulário de litragem e detecta o modo de edição
   ngOnInit(): void {
     this.inicializarFormulario();
     this.verificarEdicao();
   }
 
+  // Monta os controles do formulário de litragem com validação obrigatória
   private inicializarFormulario(): void {
     this.litragemForm = new FormGroup({
       id: new FormControl(''),
       nome: new FormControl('', [Validators.required])
     });
   }
+  // Detecta se o componente está em modo edição e carrega a litragem
   private verificarEdicao(): void {
     this.route.params.subscribe(params => {
       const id = params['id'];
@@ -52,6 +55,7 @@ export class LitragemForm implements OnInit {
       }
     });
   }
+  // Busca dados de litragem pelo ID para carregar o formulário de edição
   private carregarLitragem(id: string): void {
     this.isLoading.set(true);
     this.litragemService.getLitragem(id).subscribe({
@@ -71,6 +75,7 @@ export class LitragemForm implements OnInit {
     });
   }
 
+  // Envia os dados de litragem ao backend para criar ou atualizar
   submit(): void {
     this.formSubmitted.set(true);
     if (!this.litragemForm.valid) {
@@ -79,9 +84,6 @@ export class LitragemForm implements OnInit {
       console.log('Erros de validação:', this.getFormValidationErrors());
       return;
     }
-
-    const aberturaValue = this.litragemForm.get('abertura')?.value;
-    console.log('Valor bruto do campo abertura:', aberturaValue, 'Tipo:', typeof aberturaValue);
 
     const dadosParaEnviar = this.litragemForm.value;
 
@@ -122,6 +124,7 @@ export class LitragemForm implements OnInit {
     });
   }
 
+  // Retorna os erros de validação do formulário para depuração
   private getFormValidationErrors(): any {
     const result: any = {};
     Object.keys(this.litragemForm.controls).forEach(key => {

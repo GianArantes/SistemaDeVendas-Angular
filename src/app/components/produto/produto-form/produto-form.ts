@@ -17,7 +17,7 @@ import { Ncm } from '../../../interface/Ncm';
     ReactiveFormsModule,
     FormsModule],
   templateUrl: './produto-form.html',
-  styleUrl: './produto-form.css',
+  styleUrls: ['./produto-form.css'],
 })
 export class ProdutoForm implements OnInit {
 
@@ -38,6 +38,7 @@ export class ProdutoForm implements OnInit {
     private route: ActivatedRoute,
     private router: Router) { }
 
+  // Inicializa o formulário, carrega dados de seleção e define modo edição
   ngOnInit(): void {
     this.carregarNcms();
     this.carregarCategorias();
@@ -47,6 +48,7 @@ export class ProdutoForm implements OnInit {
 
   }
 
+  // Define os controles do formulário de produto e as validações obrigatórias
   private inicializarFormulario(): void {
     this.produtoForm = new FormGroup({
       id: new FormControl(''),
@@ -62,6 +64,7 @@ export class ProdutoForm implements OnInit {
 
     });
   }
+  // Ajusta o texto do botão e carrega o produto quando está em modo edição
   private verificarEdicao(): void {
     this.route.params.subscribe(params => {
       const id = params['id'];
@@ -77,6 +80,7 @@ export class ProdutoForm implements OnInit {
       }
     });
   }
+  // Busca um produto pelo ID e preenche o formulário para edição
   private carregarProduto(id: string): void {
     this.isLoading.set(true);
     this.produtoService.getProduto(id).subscribe({
@@ -103,6 +107,7 @@ export class ProdutoForm implements OnInit {
     });
   }
 
+  // Carrega a lista de NCMs para o select do formulário
   private carregarNcms(): void {
     this.ncmService.listarNcms().subscribe({
       next: (dados) => {
@@ -117,6 +122,7 @@ export class ProdutoForm implements OnInit {
     });
   }
 
+  // Carrega a lista de categorias para o select do formulário
   private carregarCategorias(): void {
     this.categoriaService.listarCategorias().subscribe({
       next: (dados) => {
@@ -131,6 +137,7 @@ export class ProdutoForm implements OnInit {
     });
   }
 
+  // Carrega a lista de litragems para o select do formulário
   private carregarLitragens(): void {
     this.produtoLitragemService.listarLitragens().subscribe({
       next: (dados) => {
@@ -146,6 +153,7 @@ export class ProdutoForm implements OnInit {
   }
 
 
+  // Envia o produto ao backend e trata criação ou atualização
   submit(): void {
     console.log('Payload para o Java:', this.produtoForm.value);
     this.formSubmitted.set(true);
@@ -202,6 +210,7 @@ export class ProdutoForm implements OnInit {
 
 
 
+  // Retorna os erros de validação atuais do formulário para debug
   private getFormValidationErrors(): any {
     const result: any = {};
     Object.keys(this.produtoForm.controls).forEach(key => {

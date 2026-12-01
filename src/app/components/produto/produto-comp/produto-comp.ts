@@ -9,7 +9,7 @@ import { ProdutoService } from '../../../services/produto-service';
   standalone: true,
   imports: [CommonModule, RouterLink],
   templateUrl: './produto-comp.html',
-  styleUrl: './produto-comp.css',
+  styleUrls: ['./produto-comp.css'],
 })
 export class ProdutoComp implements OnInit {
   produtoLista = signal<Produto[]>([]);
@@ -18,9 +18,11 @@ export class ProdutoComp implements OnInit {
 
   constructor(private produtoService: ProdutoService) { }
 
+  // Inicializa o componente e carrega a lista de produtos
   ngOnInit(): void {
     this.carregarProdutos();
   }
+  // Busca todos os produtos e atualiza a tabela exibida
   carregarProdutos(): void {
     this.produtoService.listarProdutos().subscribe({
       next: (dados) => {
@@ -35,6 +37,7 @@ export class ProdutoComp implements OnInit {
       }
     });
   }
+  // Filtra produtos pelo termo informado pelo usuário
   search(e: Event): void {
     // Pega o elemento HTML (input) do evento
     const target = e.target as HTMLInputElement;
@@ -55,7 +58,8 @@ export class ProdutoComp implements OnInit {
     this.produtoListaFiltrado.set(filtrados);
   }
 
-excluirProduto(id: string): void {
+  // Exclui um produto após confirmação do usuário
+  excluirProduto(id: string): void {
     // Confirmação: if true = usuário clicou OK, if false = cancelou
     if (confirm('Tem certeza que deseja excluir este produto?')) {
       // Usuário confirmou: executa deleção

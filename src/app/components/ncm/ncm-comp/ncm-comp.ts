@@ -9,7 +9,7 @@ import { NcmService } from '../../../services/ncm-service';
   standalone: true,
   imports: [CommonModule, RouterLink],
   templateUrl: './ncm-comp.html',
-  styleUrl: './ncm-comp.css',
+  styleUrls: ['./ncm-comp.css'],
 })
 export class NcmComp implements OnInit {
   ncmLista: Ncm[] = [];
@@ -18,9 +18,11 @@ export class NcmComp implements OnInit {
 
   constructor(private ncmService: NcmService, private cdr: ChangeDetectorRef) { }
 
+  // Inicializa o componente e carrega a lista de NCMs
   ngOnInit(): void {
     this.carregarNcms();
   }
+  // Busca todos os NCMs e armazena nas variáveis de exibição
   carregarNcms(): void {
     this.ncmService.listarNcms().subscribe({
       next: (dados) => {
@@ -36,6 +38,7 @@ export class NcmComp implements OnInit {
       }
     });
   }
+  // Filtra a lista de NCMs com base no termo digitado pelo usuário
   search(e: Event): void {
     // Pega o elemento HTML (input) do evento
     const target = e.target as HTMLInputElement;
@@ -56,6 +59,7 @@ export class NcmComp implements OnInit {
     this.ncmListaFiltrado = filtrados;
     this.cdr.detectChanges(); // Força atualização da view
   }
+  // Exclui um NCM após confirmação e recarrega a lista
   excluirNcm(id: string): void {
     if (confirm('Tem certeza que deseja excluir este NCM?')) {
       this.ncmService.removeNcm(id).subscribe({
@@ -69,6 +73,7 @@ export class NcmComp implements OnInit {
       });
     }
   }
+  // Evita re-renderização desnecessária ao usar trackBy no *ngFor
   trackById(index: number, item: any): string {
     return item.id;
   }

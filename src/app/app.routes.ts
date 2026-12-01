@@ -14,6 +14,8 @@ import { NcmForm } from './components/ncm/ncm-form/ncm-form';
 import { LitragemComp } from './components/litragem/litragem-comp/litragem-comp';
 import { LitragemForm } from './components/litragem/litragem-form/litragem-form';
 import { NcmEstadoForm } from './components/ncm/ncm-estado-form/ncm-estado-form';
+import { VendaForm } from './components/venda/venda-form/venda-form';
+import { VendaComp } from './components/venda/venda-comp/venda-comp';
 
 /**
  * ARQUIVO: app.routes.ts
@@ -89,6 +91,13 @@ export const routes: Routes = [
       { path: '', component: ProdutoComp },
       { path: 'novo', component: ProdutoForm },
       { path: ':id', component: ProdutoForm }
+    ]
+  }, {
+    path: 'vendas',
+    children: [
+      { path: '', component: VendaComp },
+      { path: 'novo', component: VendaForm },
+      { path: ':id', component: VendaForm }
     ]
   }, {
     path: 'categorias',

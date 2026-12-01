@@ -9,7 +9,7 @@ import { CategoriaService } from '../../../services/categoria-service';
   standalone: true,
   imports: [CommonModule, RouterLink],
   templateUrl: './categoria-comp.html',
-  styleUrl: './categoria-comp.css',
+  styleUrls: ['./categoria-comp.css'],
 })
 export class CategoriaComp implements OnInit {
   categoriaLista = signal<Categoria[]>([]);
@@ -18,9 +18,11 @@ export class CategoriaComp implements OnInit {
 
   constructor(private categoriaService: CategoriaService) { }
 
+  // Inicializa o componente de categorias e carrega a lista
   ngOnInit(): void {
     this.carregarCategorias();
   }
+  // Busca todas as categorias e atualiza a listagem na interface
   carregarCategorias(): void {
     this.categoriaService.listarCategorias().subscribe({
       next: (dados) => {
@@ -35,6 +37,7 @@ export class CategoriaComp implements OnInit {
       }
     });
   }
+  // Filtra a lista de categorias com base no texto digitado
   search(e: Event): void {
     // Pega o elemento HTML (input) do evento
     const target = e.target as HTMLInputElement;
@@ -55,7 +58,8 @@ export class CategoriaComp implements OnInit {
     this.categoriaListaFiltrado.set(filtrados);
   }
 
-excluirCategoria(id: string): void {
+  // Exclui uma categoria após confirmação do usuário
+  excluirCategoria(id: string): void {
     // Confirmação: if true = usuário clicou OK, if false = cancelou
     if (confirm('Tem certeza que deseja excluir esta categoria?')) {
       // Usuário confirmou: executa deleção

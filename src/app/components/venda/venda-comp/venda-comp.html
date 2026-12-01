@@ -1,0 +1,52 @@
+<div class="venda-list-page">
+  <section class="header-row">
+    <div>
+      <h1>Vendas</h1>
+      <p>Lista completa de vendas cadastradas, com edição e exclusão.</p>
+    </div>
+    <a class="button-primary" routerLink="/vendas/novo">Nova Venda</a>
+  </section>
+
+  <section class="card">
+    <label>
+      Buscar vendas
+      <input type="text" placeholder="Pesquisar por ID, CNPJ, tabela ou frete" (input)="search($event)" />
+    </label>
+  </section>
+
+  <section *ngIf="isLoading()" class="card">
+    <p>Carregando vendas...</p>
+  </section>
+
+  <section *ngIf="errorMessage()" class="card error-card">
+    <p>{{ errorMessage() }}</p>
+  </section>
+
+  <section class="card table-card" *ngIf="!isLoading()">
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Cliente</th>
+          <th>Tabela</th>
+          <th>Frete</th>
+          <th>Total</th>
+          <th>Ações</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let venda of vendasFiltradas()">
+          <td>{{ venda.id }}</td>
+          <td>{{ venda.clienteCnpj }}</td>
+          <td>{{ venda.tabelaPrecoId }}</td>
+          <td>{{ venda.frete }}</td>
+          <td>{{ venda.valorGeral | number:'1.2-2' }}</td>
+          <td class="actions">
+            <a class="button-secondary" [routerLink]="['/vendas', venda.id]">Editar</a>
+            <button class="button-danger" type="button" (click)="excluirVenda(venda.id)">Excluir</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+</div>

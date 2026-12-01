@@ -1,0 +1,75 @@
+.venda-list-page {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 18px;
+}
+
+.header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.header-row h1 {
+  margin: 0;
+}
+
+.card {
+  background: #ffffff;
+  border: 1px solid #dcdcdc;
+  border-radius: 8px;
+  padding: 18px;
+  margin-bottom: 16px;
+}
+
+.table-card table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table-card th,
+.table-card td {
+  padding: 12px 10px;
+  border-bottom: 1px solid #e0e0e0;
+  text-align: left;
+}
+
+.table-card th {
+  background: #f4f4f4;
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+}
+
+.button-primary,
+.button-secondary,
+.button-danger {
+  padding: 8px 14px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.button-primary {
+  background: #1e88e5;
+  color: #fff;
+}
+
+.button-secondary {
+  background: #90a4ae;
+  color: #fff;
+}
+
+.button-danger {
+  background: #d32f2f;
+  color: #fff;
+}
+
+.error-card p {
+  color: #c62828;
+  margin: 0;
+}

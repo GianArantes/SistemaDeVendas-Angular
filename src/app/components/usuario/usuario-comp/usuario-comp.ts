@@ -9,7 +9,7 @@ import { Usuario } from '../../../interface/Usuario';
   standalone: true,
   imports: [CommonModule, RouterLink],
   templateUrl: './usuario-comp.html',
-  styleUrl: './usuario-comp.css',
+  styleUrls: ['./usuario-comp.css'],
 })
 export class UsuarioComp implements OnInit {
 
@@ -19,10 +19,12 @@ export class UsuarioComp implements OnInit {
 
   constructor(private usuarioService: UsuarioService) { }
 
+  // Inicializa o componente e carrega a lista de usuários
   ngOnInit(): void {
     this.carregarUsuarios();
   }
 
+  // Busca todos os usuários e atualiza a lista exibida no template
   carregarUsuarios(): void {
     this.usuarioService.getUsuarios().subscribe({
       next: (dados) => {
@@ -37,6 +39,7 @@ export class UsuarioComp implements OnInit {
       }
     });
   }
+  // Filtra a lista de usuários com base no termo de busca digitado
   search(e: Event): void {
     const target = e.target as HTMLInputElement;
     const value = target.value.toLowerCase();
@@ -52,7 +55,8 @@ export class UsuarioComp implements OnInit {
     this.usuarioListaFiltrado.set(filtrados);
   }
 
-excluirUsuario(id: string): void {
+  // Exclui um usuário após confirmação e recarrega a lista
+  excluirUsuario(id: string): void {
 
     if (confirm('Tem certeza que deseja excluir este usuário?')) {
       // Usuário confirmou: executa deleção

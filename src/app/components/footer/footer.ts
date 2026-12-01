@@ -19,7 +19,7 @@ import { Component } from '@angular/core';
   standalone: true,                // Standalone component (Angular 21+)
   imports: [],                     // Sem dependências de componentes
   templateUrl: './footer.html',    // Arquivo HTML com conteúdo
-  styleUrl: './footer.css'         // Arquivo CSS com estilos
+  styleUrls: ['./footer.css']         // Arquivo CSS com estilos
 })
 export class Footer {
   // Este componente não precisa lógica TypeScript

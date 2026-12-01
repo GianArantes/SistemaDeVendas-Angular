@@ -24,7 +24,7 @@ import { Component } from '@angular/core';
   standalone: true,                // Standalone component (Angular 21+)
   imports: [],                     // Sem dependências de componentes
   templateUrl: './about.html',     // Arquivo HTML com conteúdo
-  styleUrl: './about.css'          // Arquivo CSS com estilos
+  styleUrls: ['./about.css']          // Arquivo CSS com estilos
 })
 export class About {
   // Este componente não precisa lógica TypeScript

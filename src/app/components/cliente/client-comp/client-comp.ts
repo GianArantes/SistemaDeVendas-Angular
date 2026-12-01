@@ -31,7 +31,7 @@ import { Cliente } from '../../../interface/Cliente';
     RouterLink                        // routerLink para navegação
   ],
   templateUrl: './client-comp.html',  // Arquivo HTML
-  styleUrl: './client-comp.css'       // Arquivo CSS
+  styleUrls: ['./client-comp.css']       // Arquivo CSS
 })
 export class ClientComp implements OnInit {
   /**

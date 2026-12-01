@@ -159,44 +159,18 @@
     -->
     <label for="nomeFantasia">Nome Fantasia</label>
     <input type="text" id="nomeFantasia" name="nomeFantasia" formControlName="nomeFantasia"
-      placeholder="Digite o nome fantasia" required>
+      placeholder="Digite o nome fantasia">
 
     @if (nomeFantasia?.invalid && nomeFantasia?.touched) {
     <div class="validation-error">
-      @if (nomeFantasia?.hasError('required')) {
-      <p>Nome fantasia é obrigatório.</p>
-      }
       @if (nomeFantasia?.hasError('serverError')) {
       <p>{{ nomeFantasia?.getError('serverError') }}</p>
       }
     </div>
     }
 
-
-
-
-
-
     <!--
-      CAMPO 4: ENDEREÇO
-    -->
-    <label for="endereco">Endereço</label>
-    <textarea id="endereco" name="endereco" formControlName="endereco" placeholder="Digite o endereço completo"
-      required></textarea>
-
-    @if (endereco?.invalid && endereco?.touched) {
-    <div class="validation-error">
-      @if (endereco?.hasError('required')) {
-      <p>Endereço é obrigatório.</p>
-      }
-      @if (endereco?.hasError('serverError')) {
-      <p>{{ endereco?.getError('serverError') }}</p>
-      }
-    </div>
-    }
-
-    <!--
-      CAMPO 5: EMAIL
+      CAMPO 3: EMAIL
       type="email" = validação HTML de email
       Também tem validador Angular: Validators.email
     -->
@@ -216,7 +190,7 @@
 
 
     <!--
-      CAMPO 6: TELEFONE
+      CAMPO 4: TELEFONE
     -->
     <label for="telefone">Telefone</label>
     <input type="text" id="telefone" name="telefone" formControlName="telefone" placeholder="Digite o telefone"
@@ -229,6 +203,184 @@
       <p>{{ telefone?.getError('serverError') }}</p>
       }
     </div>
+
+
+
+
+    <!--
+      CAMPOS 5: ENDEREÇOS
+    -->
+    <div formGroupName="enderecoRegistro" class="endereco-container">
+      <h3>Endereço de Registro</h3>
+
+      <div class="row">
+        <div class="col-cep">
+          <label for="cep">CEP</label>
+          <input type="text" id="cep" formControlName="cep" placeholder="00000-000"
+            (beforeinput)="apenasNumeros($event)">
+        </div>
+
+        <div class="col-logradouro">
+          <label for="logradouro">Logradouro</label>
+          <input type="text" id="logradouro" formControlName="logradouro" placeholder="Rua, Avenida, etc...">
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-numero">
+          <label for="numero">Número</label>
+          <input type="text" id="numero" formControlName="numero" placeholder="Nº">
+        </div>
+
+        <div class="col-complemento">
+          <label for="complemento">Complemento</label>
+          <input type="text" id="complemento" formControlName="complemento" placeholder="Apto, Bloco, etc.">
+        </div>
+
+        <div class="col-bairro">
+          <label for="bairro">Bairro</label>
+          <input type="text" id="bairro" formControlName="bairro" placeholder="Bairro">
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-cidade">
+          <label for="cidade">Cidade</label>
+          <input type="text" id="cidade" formControlName="cidade" placeholder="Sua cidade">
+        </div>
+
+        <div class="col-uf">
+          <label for="estado">UF</label>
+          <input type="text" id="estado" formControlName="estado" maxlength="2" placeholder="EX: SP">
+        </div>
+      </div>
+
+      @if (enderecoRegistroGroup.invalid && formSubmitted()) {
+      <div class="validation-error">
+        <p>Verifique os campos obrigatórios do endereço.</p>
+      </div>
+      }
+    </div>
+
+    <div class="opcoes-endereco">
+      <button type="button" class="btn-link" (click)="toggleEntrega()">
+        {{ mostrarEntrega() ? '- Remover Endereço de Entrega' : '+ Adicionar Endereço de Entrega Diferente' }}
+      </button>
+
+      <button type="button" class="btn-link" (click)="toggleCobranca()">
+        {{ mostrarCobranca() ? '- Remover Endereço de Cobrança' : '+ Adicionar Endereço de Cobrança Diferente' }}
+      </button>
+    </div>
+
+
+    @if (mostrarEntrega()){
+    <div formGroupName="enderecoEntrega" class="endereco-container">
+      <h3>Endereço de Entrega</h3>
+
+      <div class="row">
+        <div class="col-cep">
+          <label for="cep">CEP</label>
+          <input type="text" id="cep" formControlName="cep" placeholder="00000-000"
+            (beforeinput)="apenasNumeros($event)">
+        </div>
+
+        <div class="col-logradouro">
+          <label for="logradouro">Logradouro</label>
+          <input type="text" id="logradouro" formControlName="logradouro" placeholder="Rua, Avenida, etc...">
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-numero">
+          <label for="numero">Número</label>
+          <input type="text" id="numero" formControlName="numero" placeholder="Nº">
+        </div>
+
+        <div class="col-complemento">
+          <label for="complemento">Complemento</label>
+          <input type="text" id="complemento" formControlName="complemento" placeholder="Apto, Bloco, etc.">
+        </div>
+
+        <div class="col-bairro">
+          <label for="bairro">Bairro</label>
+          <input type="text" id="bairro" formControlName="bairro" placeholder="Bairro">
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-cidade">
+          <label for="cidade">Cidade</label>
+          <input type="text" id="cidade" formControlName="cidade" placeholder="Sua cidade">
+        </div>
+
+        <div class="col-uf">
+          <label for="estado">UF</label>
+          <input type="text" id="estado" formControlName="estado" maxlength="2" placeholder="EX: SP">
+        </div>
+      </div>
+
+      @if (enderecoEntregaGroup.invalid && formSubmitted()) {
+      <div class="validation-error">
+        <p>Verifique os campos obrigatórios do endereço.</p>
+      </div>
+      }
+    </div>
+    }
+    @if (mostrarCobranca()){
+        <div formGroupName="enderecoCobranca" class="endereco-container">
+      <h3>Endereço de Cobrança</h3>
+
+      <div class="row">
+        <div class="col-cep">
+          <label for="cep">CEP</label>
+          <input type="text" id="cep" formControlName="cep" placeholder="00000-000"
+            (beforeinput)="apenasNumeros($event)">
+        </div>
+
+        <div class="col-logradouro">
+          <label for="logradouro">Logradouro</label>
+          <input type="text" id="logradouro" formControlName="logradouro" placeholder="Rua, Avenida, etc...">
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-numero">
+          <label for="numero">Número</label>
+          <input type="text" id="numero" formControlName="numero" placeholder="Nº">
+        </div>
+
+        <div class="col-complemento">
+          <label for="complemento">Complemento</label>
+          <input type="text" id="complemento" formControlName="complemento" placeholder="Apto, Bloco, etc.">
+        </div>
+
+        <div class="col-bairro">
+          <label for="bairro">Bairro</label>
+          <input type="text" id="bairro" formControlName="bairro" placeholder="Bairro">
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-cidade">
+          <label for="cidade">Cidade</label>
+          <input type="text" id="cidade" formControlName="cidade" placeholder="Sua cidade">
+        </div>
+
+        <div class="col-uf">
+          <label for="estado">UF</label>
+          <input type="text" id="estado" formControlName="estado" maxlength="2" placeholder="EX: SP">
+        </div>
+      </div>
+
+      @if (enderecoCobrancaGroup.invalid && formSubmitted()) {
+      <div class="validation-error">
+        <p>Verifique os campos obrigatórios do endereço.</p>
+      </div>
+      }
+    </div>
+    }
+
+
 
 
     <!--

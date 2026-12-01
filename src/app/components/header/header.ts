@@ -20,7 +20,7 @@ import { RouterLink } from '@angular/router';
   standalone: true,                // Standalone component (Angular 21+)
   imports: [RouterLink],           // Permite routerLink para navegação
   templateUrl: './header.html',    // Arquivo HTML com menu
-  styleUrl: './header.css'         // Arquivo CSS com estilos
+  styleUrls: ['./header.css']         // Arquivo CSS com estilos
 })
 export class Header {
   // Este componente não precisa lógica TypeScript

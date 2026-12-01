@@ -23,7 +23,7 @@ import { Component } from '@angular/core';
   standalone: true,                // Standalone component (Angular 21+)
   imports: [],                     // Pode adicionar RouterLink se desejar links aqui
   templateUrl: './home.html',      // Arquivo HTML com conteúdo
-  styleUrl: './home.css'           // Arquivo CSS com estilos
+  styleUrls: ['./home.css']           // Arquivo CSS com estilos
 })
 export class Home {
   // Este componente não precisa lógica TypeScript

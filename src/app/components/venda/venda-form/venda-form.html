@@ -1,0 +1,169 @@
+<div class="venda-page">
+  <h1>Cadastro de Venda</h1>
+
+  <form [formGroup]="vendaForm" (ngSubmit)="submitVenda()" class="venda-form">
+    <section class="card">
+      <h2>Cliente</h2>
+      <div class="row">
+        <label>
+          CNPJ do cliente
+          <input formControlName="clienteCnpj" type="text" placeholder="00000000000191" />
+        </label>
+        <button type="button" class="button-secondary" (click)="searchCliente()">Buscar Cliente</button>
+      </div>
+
+      <p class="help-text" *ngIf="errorMessage()">{{ errorMessage() }}</p>
+
+      <div class="client-info" *ngIf="clienteEncontrado">
+        <p><strong>Cliente:</strong> {{ clienteEncontrado.nomeFantasia || clienteEncontrado.razaoSocial }}</p>
+        <p><strong>Email:</strong> {{ clienteEncontrado.email }}</p>
+        <p><strong>Telefone:</strong> {{ clienteEncontrado.telefone }}</p>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Produto e Tabela</h2>
+      <div class="row">
+        <label>
+          Tabela de preço
+          <select formControlName="tabelaPrecoId">
+            <option value="">Selecione</option>
+            <option *ngFor="let tabela of tabelasPreco" [value]="tabela.id">{{ tabela.nomeTabela }}</option>
+          </select>
+        </label>
+
+        <label>
+          Produto
+          <select formControlName="produtoId">
+            <option value="">Selecione</option>
+            <option *ngFor="let produto of produtos" [value]="produto.id">{{ produto.nome }}</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="row">
+        <label>
+          Preço unitário
+          <input type="text" [value]="precoUnitario() | number:'1.2-2'" disabled />
+        </label>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Quantidade e Desconto</h2>
+      <div class="row">
+        <label>
+          Quantidade
+          <input formControlName="quantidade" type="number" min="1" />
+        </label>
+
+        <label>
+          Desconto (%)
+          <input formControlName="descontoPercentual" type="number" min="0" max="100" />
+        </label>
+      </div>
+
+      <div class="summary">
+        <p>Valor bruto: {{ valorBruto() | number:'1.2-2' }}</p>
+        <p>Valor líquido: {{ valorLiquido() | number:'1.2-2' }}</p>
+        <p>Valor IPI: {{ valorIpi() | number:'1.2-2' }}</p>
+        <p>Valor ST: {{ valorSt() | number:'1.2-2' }}</p>
+        <p>Custo unitário cliente: {{ custoUnitarioCliente() | number:'1.2-2' }}</p>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Frete</h2>
+      <div class="row">
+        <label>
+          Tipo de frete
+          <select formControlName="frete">
+            <option value="CIF">CIF</option>
+            <option value="RETIRA">RETIRA</option>
+            <option value="FOB">FOB</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="transportadora" *ngIf="showTransportadoraFields()">
+        <h3>Transportadora</h3>
+        <div class="row">
+          <label>
+            Nome da transportadora
+            <input formControlName="transportadoraNome" type="text" />
+          </label>
+          <label>
+            CNPJ da transportadora
+            <input formControlName="transportadoraCnpj" type="text" />
+          </label>
+          <label>
+            Placa
+            <input formControlName="transportadoraPlaca" type="text" />
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <div class="actions">
+      <button type="submit" class="button-primary">Salvar Venda</button>
+    </div>
+  </form>
+
+  <div class="modal-backdrop" *ngIf="showClienteModal()">
+    <div class="modal">
+      <h2>Cliente não encontrado</h2>
+      <p>Cadastre rapidamente um novo cliente para continuar a venda.</p>
+
+      <form [formGroup]="quickClienteForm" (ngSubmit)="criarClienteRapido()">
+        <div class="row">
+          <label>
+            Razão Social
+            <input formControlName="razaoSocial" type="text" />
+          </label>
+          <label>
+            Nome Fantasia
+            <input formControlName="nomeFantasia" type="text" />
+          </label>
+        </div>
+
+        <div class="row">
+          <label>
+            CNPJ
+            <input formControlName="cnpj" type="text" />
+          </label>
+          <label>
+            IE
+            <input formControlName="ie" type="text" />
+          </label>
+        </div>
+
+        <div class="row">
+          <label>
+            Endereço
+            <input formControlName="endereco" type="text" />
+          </label>
+          <label>
+            Abertura
+            <input formControlName="abertura" type="date" />
+          </label>
+        </div>
+
+        <div class="row">
+          <label>
+            Email
+            <input formControlName="email" type="email" />
+          </label>
+          <label>
+            Telefone
+            <input formControlName="telefone" type="text" />
+          </label>
+        </div>
+
+        <div class="actions modal-actions">
+          <button type="submit" class="button-primary">Cadastrar Cliente</button>
+          <button type="button" class="button-secondary" (click)="showClienteModal.set(false)">Cancelar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

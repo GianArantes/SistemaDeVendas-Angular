@@ -13,7 +13,7 @@ import { FormControl, FormGroup, Validators, ReactiveFormsModule } from '@angula
   standalone: true,
   imports: [CommonModule, ReactiveFormsModule],
   templateUrl: './ncm-estado-form.html',
-  styleUrl: './ncm-estado-form.css',
+  styleUrls: ['./ncm-estado-form.css'],
 })
 export class NcmEstadoForm implements OnInit {
   ncmListaEstado = signal<NcmEstado[]>([]);
@@ -27,6 +27,7 @@ export class NcmEstadoForm implements OnInit {
   constructor(private ncmService: NcmService, private ncmEstadoService: NcmEstadoService, private route: ActivatedRoute,
     private router: Router) { }
 
+  // Inicializa dados do NCM, lista de estados e o formulário de cadastro/edição
   ngOnInit(): void {
     const id = this.route.snapshot.paramMap.get('id');
     this.carregarNcm(id!);
@@ -36,6 +37,7 @@ export class NcmEstadoForm implements OnInit {
 
 
 
+  // Define os controles e validações do formulário para o estado de NCM
   private inicializarFormulario(): void {
     this.ncmEstadoForm = new FormGroup({
       id: new FormControl(''),
@@ -44,6 +46,7 @@ export class NcmEstadoForm implements OnInit {
     });
   }
 
+  // Busca dados do NCM principal para exibir no formulário de estado
   carregarNcm(id: string): void {
     this.ncmService.getNcm(id).subscribe({
       next: (dados) => {
@@ -58,6 +61,7 @@ export class NcmEstadoForm implements OnInit {
     });
   }
 
+  // Lista todos os estados vinculados ao NCM atual
   carregarNcmEstados(id: string): void {
     this.ncmEstadoService.listarNcmsEstados(id).subscribe({
       next: (dados) => {
@@ -73,16 +77,17 @@ export class NcmEstadoForm implements OnInit {
   }
 
 
+  // Remove um estado de NCM após confirmação do usuário
   excluirNcmEstado(id: string): void {
     // Confirmação: if true = usuário clicou OK, if false = cancelou
     if (confirm('Tem certeza que deseja excluir este NCM?')) {
       // Usuário confirmou: executa deleção
       this.ncmEstadoService.removeNcmEstado(id).subscribe({
         next: () => {
-          // Sucesso: ncm foi deletada
-          console.log('Ncm excluído com sucesso');
-          // Atualiza tabela recarregando lista
-          this.carregarNcmEstados(id);
+          // Sucesso: estado foi excluído
+          console.log('NCM estado excluído com sucesso');
+          // Atualiza tabela recarregando lista para o NCM atual
+          this.carregarNcmEstados(this.route.snapshot.paramMap.get('id')!);
         },
         error: (err) => {
           // Erro: algo deu errado
@@ -94,6 +99,7 @@ export class NcmEstadoForm implements OnInit {
     // Se usuário clicou Cancelar, nada acontece
   }
 
+  // Adiciona um novo estado ao NCM atual
   cadastrar(): void {
     this.formSubmitted.set(true);
     if (!this.ncmEstadoForm.valid) {
@@ -120,6 +126,7 @@ export class NcmEstadoForm implements OnInit {
     });
   }
 
+  // Preenche o formulário para edição de um estado existente
   editarEstado(estado: NcmEstado): void {
     this.ncmEstadoForm.patchValue({
       id: estado.id,
@@ -128,6 +135,7 @@ export class NcmEstadoForm implements OnInit {
     });
   }
 
+  // Atualiza um estado existente do NCM
   alterar(): void {
     this.formSubmitted.set(true);
     if (!this.ncmEstadoForm.valid) {
@@ -151,6 +159,7 @@ export class NcmEstadoForm implements OnInit {
     });
   }
 
+  // Exclui um estado do NCM após confirmação do usuário
   excluirEstado(id: string): void {
     if (confirm('Tem certeza que deseja excluir este estado?')) {
       this.ncmEstadoService.removeNcmEstado(id).subscribe({

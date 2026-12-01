@@ -9,7 +9,7 @@ import { ProdutoLitragemService } from '../../../services/produto-litragem-servi
   standalone: true,
   imports: [CommonModule, RouterLink],
   templateUrl: './litragem-comp.html',
-  styleUrl: './litragem-comp.css',
+  styleUrls: ['./litragem-comp.css'],
 })
 export class LitragemComp implements OnInit {
   litragemLista = signal<ProdutoLitragem[]>([]);
@@ -18,9 +18,11 @@ export class LitragemComp implements OnInit {
 
   constructor(private litragemService: ProdutoLitragemService) { }
 
+  // Inicializa o componente e carrega a lista de litragem
   ngOnInit(): void {
     this.carregarLitragens();
   }
+  // Busca todas as litragems e atualiza a exibição no template
   carregarLitragens(): void {
     this.litragemService.listarLitragens().subscribe({
       next: (dados) => {
@@ -35,6 +37,7 @@ export class LitragemComp implements OnInit {
       }
     });
   }
+  // Filtra a lista de litragems pelo termo de busca digitado
   search(e: Event): void {
     // Pega o elemento HTML (input) do evento
     const target = e.target as HTMLInputElement;
@@ -54,7 +57,8 @@ export class LitragemComp implements OnInit {
     this.litragemListaFiltrado.set(filtrados);
   }
 
-excluirLitragem(id: string): void {
+  // Exclui uma litragem após confirmação do usuário
+  excluirLitragem(id: string): void {
     // Confirmação: if true = usuário clicou OK, if false = cancelou
     if (confirm('Tem certeza que deseja excluir esta litragem?')) {
       // Usuário confirmou: executa deleção
